@@ -1,7 +1,6 @@
 """
 lab_1c.py
 
-Given a list of numbers, return the maximum sum of any contiguous subarray of the list.
 
 Do not assume anything. Account for all edge cases.
 
@@ -22,9 +21,9 @@ def max_subarray_sum(nums: list[int]) -> int:
 
     max_current = max_global = nums[0]
     
-    for num in nums:
+    for num in nums[1:]:
         max_current = max(num, max_current + num)
-        if max_current < max_global:
+        if max_current > max_global:
             max_global = max_current
             
     return max_global
